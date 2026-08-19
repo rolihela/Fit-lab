@@ -1,0 +1,18 @@
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# dependencias / build (caso um dia entrem)
+node_modules/
+dist/
+
+# rascunhos e backups
+*.bak
+*.tmp
+*.log
+
+# segredos: a chave publicavel do Supabase pode ficar no script.js,
+# mas nada de service_role ou .env aqui dentro
+.env
+.env.*

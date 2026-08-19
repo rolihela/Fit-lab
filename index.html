@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0C0C0E">
+<meta name="description" content="FitLab — receitas fit e treinos em vídeo, direto ao ponto.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FitLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= LOGIN ======================= -->
+<section id="login" class="is-on">
+  <img class="login-logo" src="logo.png" alt="FitLab">
+  <p class="login-tag">Comida de verdade. Treino de verdade.</p>
+
+  <div id="loginFields">
+    <div class="field" id="nameField" style="display:none">
+      <label for="inName">Nome</label>
+      <input id="inName" type="text" autocomplete="name" placeholder="Como quer ser chamado(a)">
+    </div>
+    <div class="field">
+      <label for="inMail">E-mail</label>
+      <input id="inMail" type="email" autocomplete="email" placeholder="voce@email.com">
+    </div>
+    <div class="field">
+      <label for="inPass">Senha</label>
+      <input id="inPass" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+    </div>
+  </div>
+
+  <p class="form-msg" id="loginMsg" role="alert"></p>
+  <button class="btn-red" id="btnEnter">Entrar</button>
+
+  <div class="divider">OU</div>
+  <button class="btn-ghost" id="btnGuest">Entrar como visitante</button>
+
+  <p class="login-alt" id="switchLine">
+    Ainda não tem conta? <button id="btnSwitch">Criar conta</button>
+  </p>
+
+  <!-- ---------- CALCULADORA DE IMC ---------- -->
+  <section class="imc">
+    <h3>Calculadora de IMC</h3>
+    <div class="imc-grid">
+      <div class="field">
+        <label for="imcPeso">Peso (kg)</label>
+        <input id="imcPeso" type="number" inputmode="decimal" step="0.1" placeholder="72,5">
+      </div>
+      <div class="field">
+        <label for="imcAltura">Altura</label>
+        <input id="imcAltura" type="text" inputmode="decimal" placeholder="1,75 ou 175">
+      </div>
+    </div>
+    <button class="imc-calc" id="btnIMC"><span data-icon="calc"></span>Calcular meu IMC</button>
+    <p class="imc-erro" id="imcErro" role="alert"></p>
+
+    <div class="imc-out" id="imcOut" aria-live="polite">
+      <div class="imc-num"><b id="imcValor">0,0</b><span>kg/m²</span></div>
+      <p class="imc-cls" id="imcClasse">—</p>
+      <div class="imc-bar">
+        <i style="width:14%;background:#5C7FD6"></i>
+        <i style="width:26%;background:#25C26E"></i>
+        <i style="width:20%;background:#E0A32A"></i>
+        <i style="width:40%;background:#E8161B"></i>
+      </div>
+      <div class="imc-pin" id="imcPin"></div>
+      <div class="imc-legend"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div>
+      <p class="imc-note">O IMC não separa músculo de gordura — em quem treina, ele costuma marcar mais alto do que a realidade. Serve como referência, não como diagnóstico.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= APP ======================= -->
+<div class="shell">
+
+  <!-- ---------- INÍCIO ---------- -->
+  <section class="view" id="v-inicio">
+    <div class="hero">
+      <img src="logo.png" alt="FitLab">
+      <p>Receitas &amp; treinos em vídeo</p>
+    </div>
+
+    <div class="greet">
+      <h2 id="greetName">Bom te ver por aqui</h2>
+    </div>
+    <p class="muted small" style="margin:6px 0 0">Escolha por onde começar hoje.</p>
+
+    <div class="pick">
+      <button data-go="treinos">
+        <span class="ic" data-icon="dumbbell"></span>
+        <span><strong>Treinos</strong><span>Casa e academia</span></span>
+      </button>
+      <button data-go="receitas">
+        <span class="ic" data-icon="fork"></span>
+        <span><strong>Receitas</strong><span>Doces e salgados fit</span></span>
+      </button>
+      <button class="wide" data-go="equipe">
+        <span class="ic" data-icon="users"></span>
+        <div><strong>Equipe</strong><span>Quem criou e as mentoras</span></div>
+        <span data-icon="chev"></span>
+      </button>
+    </div>
+
+    <p class="eyebrow">Estreia da semana</p>
+    <div id="homeFeatured"></div>
+
+    <div id="homePromo"></div>
+
+    <p class="eyebrow">Bombando agora</p>
+    <div id="homeTrending"></div>
+  </section>
+
+  <!-- ---------- TREINOS ---------- -->
+  <section class="view" id="v-treinos">
+    <header class="topbar">
+      <button class="back" data-go="inicio" aria-label="Voltar para o início" data-icon="arrow"></button>
+      <div><span class="sub">Direto ao ponto</span><h1>Treinos</h1></div>
+    </header>
+    <div class="chips" id="treinoChips"></div>
+    <div id="treinoList"></div>
+  </section>
+
+  <!-- ---------- RECEITAS ---------- -->
+  <section class="view" id="v-receitas">
+    <header class="topbar">
+      <button class="back" data-go="inicio" aria-label="Voltar para o início" data-icon="arrow"></button>
+      <div><span class="sub">Come bem, treina melhor</span><h1>Receitas</h1></div>
+    </header>
+    <div class="chips" id="receitaChips"></div>
+    <div id="receitaList"></div>
+  </section>
+
+  <!-- ---------- EQUIPE ---------- -->
+  <section class="view" id="v-equipe">
+    <header class="topbar">
+      <button class="back" data-go="inicio" aria-label="Voltar para o início" data-icon="arrow"></button>
+      <div><span class="sub">Gente por trás do app</span><h1>Equipe</h1></div>
+    </header>
+
+    <p class="eyebrow">Quem criou o FitLab</p>
+    <div id="listCriadores"></div>
+
+    <p class="eyebrow">Mentoras</p>
+    <div class="team-head">
+      <h3>Quem nos acompanhou</h3>
+      <p>As mentoras nos auxiliaram no andamento do projeto</p>
+    </div>
+    <div id="listMentoras"></div>
+  </section>
+
+  <!-- ---------- PERFIL ---------- -->
+  <section class="view" id="v-perfil">
+    <header class="topbar">
+      <button class="back" data-go="inicio" aria-label="Voltar para o início" data-icon="arrow"></button>
+      <div><span class="sub">Sua conta</span><h1>Perfil</h1></div>
+    </header>
+
+    <div class="profile-top">
+      <div class="avatar lg" id="profileAvatar">FL</div>
+      <div>
+        <h2 id="profileName">Visitante</h2>
+        <p class="muted small" id="profileMail" style="margin:2px 0 0">entrou como visitante</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statWeek">0</b><span>Esta semana</span></div>
+      <div class="stat"><b id="statTotal">0</b><span>Total</span></div>
+      <div class="stat"><b id="statFav">0</b><span>Favoritos</span></div>
+    </div>
+
+    <p class="eyebrow">Meus vídeos liberados</p>
+    <div id="profileCompras"></div>
+
+    <p class="eyebrow">Meus favoritos</p>
+    <div id="favList"></div>
+
+    <p class="eyebrow">Preferências</p>
+    <div class="rows">
+      <button class="row" id="rowNotif">
+        <span class="ic" data-icon="bell"></span>
+        <span class="txt"><b>Avisos de vídeo novo</b><span>Toque para ligar ou desligar</span></span>
+        <span class="switch is-on" id="swNotif"></span>
+      </button>
+      <button class="row" data-go="equipe">
+        <span class="ic" data-icon="users"></span>
+        <span class="txt"><b>Conhecer a equipe</b><span>Criadores e mentoras</span></span>
+        <span data-icon="chev"></span>
+      </button>
+      <button class="row" id="rowReset">
+        <span class="ic" data-icon="refresh"></span>
+        <span class="txt"><b>Zerar meu progresso</b><span>Apaga treinos concluídos e favoritos</span></span>
+        <span data-icon="chev"></span>
+      </button>
+      <button class="row" id="rowAbout">
+        <span class="ic" data-icon="info"></span>
+        <span class="txt"><b>Sobre o FitLab</b><span>Versão 1.3</span></span>
+        <span data-icon="chev"></span>
+      </button>
+    </div>
+
+    <button class="logout" id="btnLogout">Sair da conta</button>
+  </section>
+
+  <!-- ---------- DETALHE (vídeo / pessoa) ---------- -->
+  <section class="view detail" id="v-detalhe">
+    <header class="topbar">
+      <button class="back" id="detailBack" aria-label="Voltar" data-icon="arrow"></button>
+      <div><span class="sub" id="detailKicker">Detalhe</span><h1 id="detailTop">FitLab</h1></div>
+    </header>
+    <div id="detailBody"></div>
+  </section>
+</div>
+
+<!-- ---------- FOLHA DE COMPRA ---------- -->
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" data-fechar="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- ---------- MENU FIXO ---------- -->
+<nav class="tabbar is-hidden" id="tabbar" aria-label="Navegação principal">
+  <button class="tab" data-tab="inicio"><span data-icon="home"></span><span>Início</span></button>
+  <button class="tab" data-tab="treinos"><span data-icon="dumbbell"></span><span>Treinos</span></button>
+  <button class="tab" data-tab="receitas"><span data-icon="fork"></span><span>Receitas</span></button>
+  <button class="tab" data-tab="equipe"><span data-icon="users"></span><span>Equipe</span></button>
+  <button class="tab" data-tab="perfil"><span data-icon="user"></span><span>Perfil</span></button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Coloque aqui os arquivos .mp4 dos vídeos. Depois é só apontar no script.js, ex: video: 'videos/agachamento.mp4'

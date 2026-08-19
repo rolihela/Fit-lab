@@ -1,0 +1,1 @@
+Coloque aqui as fotos da equipe. Depois é só apontar no script.js, ex: foto: 'fotos/ana.jpg'
